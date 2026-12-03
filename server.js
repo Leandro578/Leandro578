@@ -295,7 +295,8 @@ server.on('upgrade', (req, socket) => {
     ipCount.set(ip, Math.max(0, (ipCount.get(ip) || 1) - 1));
     onClose(conn);
   };
-  socket.on('data', (d) => { try { conn.feed(d); } catch (e) { conn.destroy(); } });
+  socket.on('data', (d) => { try { conn.feed(d); } catch (e) { console.error('erro ao processar frame:', e.stack); conn.destroy(); } });
+  socket.on('end', () => conn.destroy());     // FIN sem frame de close (app morto, proxy): sockets do http são half-open por padrão
   socket.on('close', () => conn.destroy());
   socket.on('error', () => conn.destroy());
   conn.send({ t: 'hi', v: 1 });
