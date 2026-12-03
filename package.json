@@ -1,0 +1,10 @@
+{
+  "name": "sobrenatural-server",
+  "version": "1.0.0",
+  "description": "Servidor multiplayer (WebSocket) de Sobrenatural: A Caçada",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test/test.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true
+}
